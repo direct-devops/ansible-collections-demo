@@ -27,3 +27,23 @@ Documentation for the collection.
       ansible.builtin.debug:
         msg: "{{ result.message }}"
 ```
+
+
+```yaml
+ tasks:
+    - name: Remove logs older than 30 days
+      qt.demo.log_cleanup:
+        paths:
+          - /var/log
+          - /opt/app/logs
+        retention_days: 30
+        patterns:
+          - "*.log"
+          - "*.log.*"
+      register: cleanup_result
+
+    - name: Display cleanup result
+      ansible.builtin.debug:
+        var: cleanup_result
+
+```
