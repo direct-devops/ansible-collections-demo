@@ -1,0 +1,4 @@
+---
+- name: Print hello message
+  ansible.builtin.debug:
+    msg: "{{ hello_message }}"
